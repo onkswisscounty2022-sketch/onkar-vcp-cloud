@@ -1,0 +1,12 @@
+[Unit]
+Description=Trigger ONKAR VCP daily run at 20:00 IST
+
+[Timer]
+# The VM timezone is set to Asia/Kolkata by vm_setup.sh, so this fires at
+# 20:00 India time every day. The pipeline itself skips weekends/holidays.
+OnCalendar=*-*-* 20:00:00
+Persistent=true
+Unit=onkar-vcp.service
+
+[Install]
+WantedBy=timers.target

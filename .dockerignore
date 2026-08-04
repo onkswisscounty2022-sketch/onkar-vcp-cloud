@@ -1,0 +1,14 @@
+.git
+.gitignore
+.kiro
+.vscode
+.pytest_cache
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+data_cache/
+tests/
+*.egg-info/
+architecture-flow.html
+README.md

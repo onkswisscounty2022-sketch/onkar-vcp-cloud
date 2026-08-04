@@ -1,0 +1,18 @@
+# NSE trading holidays (full-day market closures).
+# Weekends are handled separately in config (skip_on_weekends).
+# Update this list yearly from the official NSE holiday calendar.
+
+holidays:
+  "2026":
+    - "2026-01-26"   # Republic Day
+    - "2026-03-06"   # Holi (placeholder - verify with official NSE calendar)
+    - "2026-03-21"   # Eid (placeholder)
+    - "2026-04-01"   # Annual bank closing (placeholder)
+    - "2026-04-14"   # Dr. Ambedkar Jayanti
+    - "2026-05-01"   # Maharashtra Day
+    - "2026-08-15"   # Independence Day
+    - "2026-10-02"   # Gandhi Jayanti
+    - "2026-11-09"   # Diwali (placeholder)
+    - "2026-12-25"   # Christmas
+  # NOTE: dates marked (placeholder) MUST be confirmed against the official
+  # NSE holiday calendar each year. Fixed-date national holidays are reliable.

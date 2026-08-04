@@ -1,0 +1,18 @@
+[Unit]
+Description=ONKAR VCP Momentum System - daily EOD run
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=onkar
+WorkingDirectory=/opt/onkar-vcp
+# Service account credentials are provided by the VM's attached service account
+# (Application Default Credentials); no key file needed on GCE.
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/onkar-vcp/.venv/bin/python scripts/run_daily.py
+# Prevent overlapping runs and cap runtime.
+TimeoutStartSec=3600
+
+[Install]
+WantedBy=multi-user.target

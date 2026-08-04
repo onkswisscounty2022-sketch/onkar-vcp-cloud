@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ONKAR VCP — Architecture Flow</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0d0f1a; font-family: 'Segoe UI', sans-serif; color: #e0e6f0; padding: 30px 20px; }
+  h1 { text-align: center; font-size: 22px; letter-spacing: 2px; color: #7eb8ff; margin-bottom: 6px; }
+  .sub { text-align: center; font-size: 12px; color: #556; margin-bottom: 30px; letter-spacing: 1px; }
+
+  /* ── layout ── */
+  .flow { display: flex; flex-direction: column; align-items: center; gap: 0; }
+  .row  { display: flex; align-items: flex-start; justify-content: center; gap: 12px; width: 100%; max-width: 1200px; }
+  .col  { display: flex; flex-direction: column; align-items: center; gap: 0; }
+
+  /* ── boxes ── */
+  .box {
+    border-radius: 10px; padding: 10px 16px; text-align: center;
+    font-size: 12px; font-weight: 600; min-width: 130px; position: relative;
+    border: 1px solid transparent;
+  }
+  .box .lbl { font-size: 10px; font-weight: 400; opacity: 0.7; margin-bottom: 2px; }
+  .box .ttl { font-size: 13px; font-weight: 700; }
+  .box .det { font-size: 10px; opacity: 0.75; margin-top: 3px; line-height: 1.4; }
+
+  /* colours */
+  .trigger  { background:#1a2540; border-color:#3a5580; color:#7eb8ff; }
+  .ingest   { background:#0f2a1a; border-color:#1e6635; color:#5dd68a; }
+  .data     { background:#1a2010; border-color:#3d5a1a; color:#a8d45a; }
+  .feature  { background:#1f1a30; border-color:#4a3a70; color:#b39ddb; }
+  .stage    { background:#1a1a2e; border-color:#2d3a6e; color:#82b4ff; }
+  .store    { background:#2a1a10; border-color:#6e3a1a; color:#ffb347; }
+  .momentum { background:#1e1a2e; border-color:#553d7a; color:#ce93d8; }
+  .vcp      { background:#0f2020; border-color:#1a5050; color:#4dd0e1; }
+  .entry    { background:#201510; border-color:#6e3a10; color:#ffcc80; }
+  .risk     { background:#200a10; border-color:#6e1a30; color:#f48fb1; }
+  .conf     { background:#0a200a; border-color:#1a5a1a; color:#a5d6a7; }
+  .deliver  { background:#1a1510; border-color:#5a4010; color:#ffe082; }
+  .bq       { background:#1a1020; border-color:#5a2060; color:#ea80fc; }
+  .output   { background:#0a1520; border-color:#1a4060; color:#80deea; }
+  .gate     { background:#1a0a0a; border-color:#5a1a1a; color:#ef9a9a; font-style:italic; font-size:11px; }
+
+  /* arrows */
+  .arrow { width:2px; background:#334; margin: 0 auto; position:relative; }
+  .arrow::after { content:'▼'; position:absolute; bottom:-10px; left:50%; transform:translateX(-50%); font-size:14px; color:#445; }
+  .arrow-d { height:24px; }
+  .arrow-s { height:16px; }
+
+  .arrow-h { display:flex; align-items:center; gap:0; }
+  .arrow-h .line { height:2px; background:#334; flex:1; }
+  .arrow-h .tip  { font-size:12px; color:#445; }
+
+  /* section headers */
+  .phase {
+    font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    color: #445; border-top: 1px solid #1e2535; padding-top: 8px; margin-top: 4px;
+    text-align: center; width: 100%; max-width: 1200px;
+  }
+
+  /* multi-box horizontal band */
+  .band { display:flex; gap:10px; align-items:stretch; justify-content:center; }
+  .band .box { flex:1; max-width:180px; }
+
+  /* connector line between horizontal boxes */
+  .hline { width:10px; height:2px; background:#334; align-self:center; }
+  .vconn { display:flex; flex-direction:column; align-items:center; }
+
+  /* legend */
+  .legend { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:30px; }
+  .leg { display:flex; align-items:center; gap:6px; font-size:11px; }
+  .leg-dot { width:12px; height:12px; border-radius:3px; }
+</style>
+</head>
+<body>
+
+<h1>⚡ ONKAR VCP MOMENTUM SYSTEM</h1>
+<p class="sub">END-TO-END ARCHITECTURE FLOW — 14-STAGE DAILY PIPELINE</p>
+
+<div class="flow">
+
+  <!-- TRIGGER -->
+  <div class="phase">TRIGGER</div>
+  <div class="box trigger">
+    <div class="lbl">systemd timer · 20:00 IST</div>
+    <div class="ttl">scripts/run_daily.py</div>
+    <div class="det">--date flag (optional)<br>→ pipeline.run_pipeline()</div>
+  </div>
+  <div class="arrow arrow-d"></div>
+
+  <!-- CONFIG + CALENDAR -->
+  <div class="phase">INITIALISATION</div>
+  <div class="band">
+    <div class="box stage">
+      <div class="lbl">config/settings.yaml</div>
+      <div class="ttl">Settings + Weights</div>
+      <div class="det">all thresholds, capitals,<br>VCP bands, scoring weights</div>
+    </div>
+    <div class="hline"></div>
+    <div class="box stage">
+      <div class="lbl">config/holidays.yaml</div>
+      <div class="ttl">HolidayCalendar</div>
+      <div class="det">resolve_target_date()<br>skip weekends / holidays</div>
+    </div>
+    <div class="hline"></div>
+    <div class="box bq">
+      <div class="lbl">Google BigQuery</div>
+      <div class="ttl">BigQueryStore</div>
+      <div class="det">ensure_dataset()<br>ensure_tables() (10 tables)</div>
+    </div>
+  </div>
+  <div class="arrow arrow-d"></div>
+
+  <!-- INGEST -->
+  <div class="phase">DATA INGESTION</div>
+  <div class="band">
+    <div class="box ingest">
+      <div class="lbl">NSE Bhavcopy</div>
+      <div class="ttl">fetch NSE EOD</div>
+      <div class="det">UDiFF CSV.zip<br>series EQ / BE only</div>
+    </div>
+    <div class="hline"></div>
+    <div class="box ingest">
+      <div class="lbl">BSE Bhavcopy</div>
+      <div class="ttl">fetch BSE EOD</div>
+      <div class="det">UDiFF CSV<br>dedupe by NSE-prefer</div>
+    </div>
+    <div class="hline"></div>
+    <div class="box data">
+      <div class="lbl">data/validate.py</div>
+      <div class="ttl">validate_prices()</div>
+      <div class="det">clean null/negative,<br>remove ETF/INDEX</div>
+    </div>
+    <div class="hline"></div>
+    <div class="box bq">
+      <div class="lbl">BigQuery · prices</div>
+      <div class="ttl">write_snapshot()</div>
+      <div class="det">partitioned by date<br>clustered by symbol</div>
+    </div>
+  </div>
+  <div class="arrow arrow-d"></div>
+
+  <!-- HISTORY LOAD -->
+  <div class="phase">HISTORY LOAD &amp; FEATURE ENGINEERING</div>
+  <div class="band">
+    <div class="box bq">
+      <div class="lbl">BigQuery · prices</div>
+      <div class="ttl">read_range()</div>
+      <div class="det">420-day rolling window<br>for indicators</div>
+    </div>
+    <div class="hline"></div>
+    <div class="box feature">
+      <div class="lbl">features.py</div>
+      <div class="ttl">split_by_symbol()</div>
+      <div class="det">SymbolFrames dict<br>per-symbol sorted DFs</div>
+    </div>
+    <div class="hline"></div>
+    <div class="box feature">
+      <div class="lbl">indicators.py + features.py</div>
+      <div class="ttl">compute_features()</div>
+      <div class="det">EMA 10/20/50/200 · ROC 30/60<br>ATR · 52w-High · RS vs NIFTY500<br>Stage-2 flag · near_52w_high</div>
+    </div>
+    <div class="hline"></div>
+    <div class="box data">
+      <div class="lbl">data/universe.py</div>
+      <div class="ttl">build_symbol_master()</div>
+      <div class="det">symbol → sector/industry<br>from sector_map.csv</div>
+    </div>
+  </div>
+  <div class="arrow arrow-d"></div>
+
+</div>
+
+<div class="flow">
+
+  <!-- STAGE 1 -->
+  <div class="phase">STAGE 1 — UNIVERSE FILTER</div>
+  <div class="box stage" style="max-width:420px;width:100%">
+    <div class="lbl">stages/s01_filter.py</div>
+    <div class="ttl">filter_universe()</div>
+    <div class="det">min history ≥200d · avg volume ≥50K · traded value ≥₹1Cr<br>→ qualified[ ] list · exclusions{ } dict</div>
+  </div>
+  <div class="arrow arrow-d"></div>
+  <div class="box gate" style="max-width:420px;width:100%">⛔ Fails: no price data · low liquidity · low traded value</div>
+  <div class="arrow arrow-d"></div>
+
+  <!-- STAGE 2 -->
+  <div class="phase">STAGE 2 — SCORING &amp; RANKING</div>
+  <div class="box stage" style="max-width:500px;width:100%">
+    <div class="lbl">stages/s02_score.py</div>
+    <div class="ttl">score_universe() → 0–100 score per symbol</div>
+    <div class="det">
+      Stage-2 Trend 30pt · Relative Strength 25pt · Momentum 15pt<br>
+      Near 52w-High 15pt · Liquidity 10pt · Volume 5pt<br>
+      Ranked: score↓ → RS↓ → symbol↑
+    </div>
+  </div>
+  <div class="arrow arrow-d"></div>
+
+  <!-- STAGE 3 -->
+  <div class="phase">STAGE 3 — TOP-100 WATCHLIST</div>
+  <div class="box stage" style="max-width:420px;width:100%">
+    <div class="lbl">stages/s03_watchlist.py</div>
+    <div class="ttl">build_watchlist() → Top 100 symbols</div>
+    <div class="det">slices scored frame to top_n=100</div>
+  </div>
+  <div class="arrow arrow-d"></div>
+
+  <!-- STAGES 4-6 -->
+  <div class="phase">STAGES 4–6 — INTELLIGENCE AGGREGATION</div>
+  <div class="band">
+    <div class="box stage">
+      <div class="lbl">s04_stock_intel.py</div>
+      <div class="ttl">Stock Details</div>
+      <div class="det">sector · industry<br>EMA stack · RS<br>score · rank</div>
+    </div>
+    <div class="hline"></div>
+    <div class="box stage">
+      <div class="lbl">s05_sector_intel.py</div>
+      <div class="ttl">Sector Aggregation</div>
+      <div class="det">avg_score · power<br>stock_count · rank<br>per sector</div>
+    </div>
+    <div class="hline"></div>
+    <div class="box stage">
+      <div class="lbl">s06_industry_intel.py</div>
+      <div class="ttl">Industry Aggregation</div>
+      <div class="det">avg_score · power<br>stock_count · rank<br>per industry</div>
+    </div>
+  </div>
+  <div class="arrow arrow-d"></div>
+
+  <!-- STAGE 7 -->
+  <div class="phase">STAGE 7 — MARKET REGIME</div>
+  <div class="box stage" style="max-width:500px;width:100%">
+    <div class="lbl">stages/s07_market_regime.py · benchmark: NIFTY50</div>
+    <div class="ttl">classify_regime()</div>
+    <div class="det">
+      Breadth = % of universe above EMA200<br>
+      Bull (≥60%) · Recovery (40–60%) · Correction · Bear<br>
+      → regime string passed to Stage 11 gate
+    </div>
+  </div>
+  <div class="arrow arrow-d"></div>
+
+  <!-- STAGE 8 -->
+  <div class="phase">STAGE 8 — PERSIST CORE SNAPSHOTS (fail-safe)</div>
+  <div class="band">
+    <div class="box store">
+      <div class="lbl">s08_persist.py → BigQuery</div>
+      <div class="ttl">strategy1_watchlist</div>
+    </div>
+    <div class="hline"></div>
+    <div class="box store">
+      <div class="ttl">strategy1_stock_details</div>
+    </div>
+    <div class="hline"></div>
+    <div class="box store">
+      <div class="ttl">sector_history</div>
+    </div>
+    <div class="hline"></div>
+    <div class="box store">
+      <div class="ttl">industry_history</div>
+    </div>
+    <div class="hline"></div>
+    <div class="box store">
+      <div class="ttl">market_history</div>
+    </div>
+  </div>
+  <div class="arrow arrow-d"></div>
+
+  <!-- STAGE 9 -->
+  <div class="phase">STAGE 9 — MOMENTUM INTELLIGENCE (reads BigQuery history)</div>
+  <div class="box momentum" style="max-width:560px;width:100%">
+    <div class="lbl">stages/s09_momentum_intel.py · load_and_compute()</div>
+    <div class="ttl">Historical Momentum Engine</div>
+    <div class="det">
+      Emerging Leaders — rank improvement over 10d<br>
+      Persistent Leaders — in Top-10 for ≥15 consecutive days<br>
+      Sector Rotation — rank slope over 30d<br>
+      Industry Rotation — rank slope over 30d<br>
+      Weakening Leaders — former Top-10 declining
+    </div>
+  </div>
+  <div class="arrow arrow-d"></div>
+
+</div>
+
+<div class="flow">
+
+  <!-- STAGE 10 -->
+  <div class="phase">STAGE 10 — VCP DETECTION (per watchlist symbol)</div>
+  <div class="box vcp" style="max-width:620px;width:100%">
+    <div class="lbl">stages/s10_vcp.py · detect_all()</div>
+    <div class="ttl">Volatility Contraction Pattern</div>
+    <div class="det">
+      Phase 1: Stage-2 gate (price above rising 200 EMA)<br>
+      Phase 2: 2–4 successive contractions each shallower (zigzag swing detection)<br>
+      Phase 3: volume drying in each contraction · final near-dead (&lt;70% base avg vol)<br>
+      Phase 4: price near 10/20 EMA (±8%) · 3-day tight close / inside bar<br>
+      Pivot = high of mother candle · Breakout = close &gt; pivot on ≥1.5× volume
+    </div>
+  </div>
+  <div class="arrow arrow-d"></div>
+  <div class="box gate" style="max-width:620px;width:100%">⛔ Rejects: not Stage-2 · too few contractions · not contracting · volume not drying · price not near EMA · no tight close</div>
+  <div class="arrow arrow-d"></div>
+
+  <!-- STAGE 11 -->
+  <div class="phase">STAGE 11 — ENTRY ENGINE (7-gate funnel)</div>
+  <div class="box entry" style="max-width:620px;width:100%">
+    <div class="lbl">stages/s11_entry.py · evaluate_entries()</div>
+    <div class="ttl">Trade Candidate Gates</div>
+    <div class="det">
+      ① Market regime ∈ {Bull, Recovery}<br>
+      ② Stage-2 uptrend (price above rising 200 EMA)<br>
+      ③ Score ≥ 80<br>
+      ④ Sector rank ≤ 6<br>
+      ⑤ Industry rank ≤ 10<br>
+      ⑥ RS rising (stock outpacing NIFTY500)<br>
+      ⑦ VCP complete &amp; price at/near pivot (±2%) or breakout
+    </div>
+  </div>
+  <div class="arrow arrow-d"></div>
+  <div class="band" style="max-width:620px;width:100%">
+    <div class="box gate">⛔ Failed all 7 gates → entry_failures{ }</div>
+    <div class="hline"></div>
+    <div class="box entry" style="background:#201a10">✅ Passed → candidates[ ]</div>
+  </div>
+  <div class="arrow arrow-d"></div>
+
+  <!-- STAGE 12 -->
+  <div class="phase">STAGE 12 — RISK ENGINE</div>
+  <div class="box risk" style="max-width:500px;width:100%">
+    <div class="lbl">stages/s12_risk.py · compute_risk()</div>
+    <div class="ttl">Position Sizing &amp; Stop Loss</div>
+    <div class="det">
+      Entry = pivot price<br>
+      Stop = entry − (ATR × 2.0)<br>
+      Risk per share = entry − stop<br>
+      Position size = (capital × 1%) ÷ risk_per_share<br>
+      Capital alloc = size × entry
+    </div>
+  </div>
+  <div class="arrow arrow-d"></div>
+
+  <!-- STAGE 13 -->
+  <div class="phase">STAGE 13 — CONFIDENCE SCORING</div>
+  <div class="box conf" style="max-width:560px;width:100%">
+    <div class="lbl">stages/s13_confidence.py · rate_confidence()</div>
+    <div class="ttl">Weighted Confidence % (0–100)</div>
+    <div class="det">
+      Stage-2 15pt · Score (scaled) 15pt · Top Sector 12pt · Top Industry 10pt<br>
+      RS Rising 12pt · VCP complete 16pt · At Pivot/Breakout 10pt<br>
+      Volume Dry +5pt · Accumulation signal +5pt<br>
+      Sorted descending by confidence
+    </div>
+  </div>
+  <div class="arrow arrow-d"></div>
+
+  <!-- PERSIST ANALYSIS -->
+  <div class="phase">PERSIST ANALYSIS SNAPSHOTS</div>
+  <div class="band">
+    <div class="box store">
+      <div class="lbl">s08_persist.py → BigQuery</div>
+      <div class="ttl">vcp_results</div>
+    </div>
+    <div class="hline"></div>
+    <div class="box store">
+      <div class="ttl">trade_candidates</div>
+    </div>
+    <div class="hline"></div>
+    <div class="box store">
+      <div class="ttl">momentum_intel</div>
+    </div>
+  </div>
+  <div class="arrow arrow-d"></div>
+
+  <!-- STAGE 14 -->
+  <div class="phase">STAGE 14 — DELIVERY</div>
+  <div class="band">
+    <div class="box deliver">
+      <div class="lbl">delivery/report_html.py</div>
+      <div class="ttl">📧 Gmail HTML</div>
+      <div class="det">
+        Market status · regime<br>
+        Top sectors/industries<br>
+        Tier 1: Candidates in Making<br>
+        Tier 2: VCP Watch<br>
+        Tier 3: Trade Candidates<br>
+        Momentum Intel · Top 25
+      </div>
+    </div>
+    <div class="hline"></div>
+    <div class="box deliver">
+      <div class="lbl">delivery/report_text.py</div>
+      <div class="ttl">💬 Discord Markdown</div>
+      <div class="det">
+        Compact text report<br>
+        via webhook<br>
+        (Secret Manager)
+      </div>
+    </div>
+    <div class="hline"></div>
+    <div class="box deliver">
+      <div class="lbl">delivery/tradingview.py</div>
+      <div class="ttl">📊 TradingView List</div>
+      <div class="det">
+        Full 100 watchlist<br>
+        NSE:/BSE: prefixed<br>
+        .txt export file
+      </div>
+    </div>
+    <div class="hline"></div>
+    <div class="box store">
+      <div class="lbl">BigQuery · run_log</div>
+      <div class="ttl">📋 Run Log</div>
+      <div class="det">
+        run_id · status<br>
+        qualified/watchlist/<br>
+        candidate counts
+      </div>
+    </div>
+  </div>
+  <div class="arrow arrow-d"></div>
+
+  <!-- OUTPUTS -->
+  <div class="phase">FINAL OUTPUTS</div>
+  <div class="band">
+    <div class="box output">
+      <div class="ttl">Ranked Trade Candidates</div>
+      <div class="det">symbol · entry · stop<br>position size · capital alloc<br>confidence % · reasons</div>
+    </div>
+    <div class="hline"></div>
+    <div class="box output">
+      <div class="ttl">Tier 1 &amp; 2 Watch Lists</div>
+      <div class="det">near-VCP stocks<br>VCP-done-but-gating stocks</div>
+    </div>
+    <div class="hline"></div>
+    <div class="box output">
+      <div class="ttl">Momentum Intelligence</div>
+      <div class="det">emerging / persistent leaders<br>sector &amp; industry rotation<br>weakening leaders</div>
+    </div>
+    <div class="hline"></div>
+    <div class="box output">
+      <div class="ttl">TradingView Alerts</div>
+      <div class="det">import list → set<br>breakout alerts manually</div>
+    </div>
+  </div>
+
+  <!-- LEGEND -->
+  <div class="legend">
+    <div class="leg"><div class="leg-dot trigger"></div>Trigger / Script</div>
+    <div class="leg"><div class="leg-dot ingest"></div>Data Ingest</div>
+    <div class="leg"><div class="leg-dot feature"></div>Feature Engineering</div>
+    <div class="leg"><div class="leg-dot stage"></div>Pipeline Stage</div>
+    <div class="leg"><div class="leg-dot vcp"></div>VCP Detection</div>
+    <div class="leg"><div class="leg-dot momentum"></div>Momentum Engine</div>
+    <div class="leg"><div class="leg-dot entry"></div>Entry / Risk</div>
+    <div class="leg"><div class="leg-dot conf"></div>Confidence</div>
+    <div class="leg"><div class="leg-dot store"></div>BigQuery Storage</div>
+    <div class="leg"><div class="leg-dot deliver"></div>Delivery</div>
+    <div class="leg"><div class="leg-dot output"></div>Output</div>
+    <div class="leg"><div class="leg-dot gate"></div>Gate / Reject</div>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,288 @@
+symbol,sector,industry
+HDFCBANK,Financial Services,Banks - Regional
+ICICIBANK,Financial Services,Banks - Regional
+SBIN,Financial Services,Banks - Regional
+AXISBANK,Financial Services,Banks - Regional
+KOTAKBANK,Financial Services,Banks - Regional
+INDUSINDBK,Financial Services,Banks - Regional
+FEDERALBNK,Financial Services,Banks - Regional
+AUBANK,Financial Services,Banks - Regional
+BANDHANBNK,Financial Services,Banks - Regional
+IDFCFIRSTB,Financial Services,Banks - Regional
+RBLBANK,Financial Services,Banks - Regional
+YESBANK,Financial Services,Banks - Regional
+PNB,Financial Services,Banks - Regional
+BANKBARODA,Financial Services,Banks - Regional
+CANARABANK,Financial Services,Banks - Regional
+UNIONBANK,Financial Services,Banks - Regional
+INDIANB,Financial Services,Banks - Regional
+MAHABANK,Financial Services,Banks - Regional
+J&KBANK,Financial Services,Banks - Regional
+DCBBANK,Financial Services,Banks - Regional
+SOUTHBANK,Financial Services,Banks - Regional
+CSBBANK,Financial Services,Banks - Regional
+BAJFINANCE,Financial Services,Credit Services
+BAJAJFINSV,Financial Services,Credit Services
+CHOLAFIN,Financial Services,Credit Services
+MUTHOOTFIN,Financial Services,Credit Services
+MANAPPURAM,Financial Services,Credit Services
+SHRIRAMFIN,Financial Services,Credit Services
+PAISALO,Financial Services,Credit Services
+CGCL,Financial Services,Credit Services
+SGFIN,Financial Services,Credit Services
+SAMMAANCAP,Financial Services,Capital Markets
+NAM-INDIA,Financial Services,Asset Management
+UFBL,Financial Services,Banks - Regional
+HDFCLIFE,Financial Services,Insurance
+SBILIFE,Financial Services,Insurance
+ICICIPRULI,Financial Services,Insurance
+LICI,Financial Services,Insurance
+ICICIGI,Financial Services,Insurance
+GICRE,Financial Services,Insurance
+NIACL,Financial Services,Insurance
+STARHEALTH,Financial Services,Insurance
+ANGELONE,Financial Services,Capital Markets
+MOTILALOFS,Financial Services,Capital Markets
+360ONE,Financial Services,Capital Markets
+IIFL,Financial Services,Capital Markets
+NUVAMA,Financial Services,Capital Markets
+OFSS,Technology,Information Technology Services
+TCS,Technology,Information Technology Services
+INFY,Technology,Information Technology Services
+WIPRO,Technology,Information Technology Services
+HCLTECH,Technology,Information Technology Services
+TECHM,Technology,Information Technology Services
+LTIM,Technology,Information Technology Services
+MPHASIS,Technology,Information Technology Services
+PERSISTENT,Technology,Information Technology Services
+COFORGE,Technology,Information Technology Services
+KPITTECH,Technology,Information Technology Services
+MASTEK,Technology,Information Technology Services
+BIRLASOFT,Technology,Information Technology Services
+HEXAWARE,Technology,Information Technology Services
+RPTECH,Technology,Information Technology Services
+RAMCOSYS,Technology,Information Technology Services
+INTELLECT,Technology,Information Technology Services
+MSTCLTD,Technology,Information Technology Services
+TATAELXSI,Technology,Information Technology Services
+ZENSARTECH,Technology,Information Technology Services
+RATEGAIN,Technology,Information Technology Services
+TANLA,Technology,Information Technology Services
+INDSWFTLAB,Technology,Information Technology Services
+STLTECH,Technology,Information Technology Services
+HFCL,Technology,Telecom Equipment & Infra
+TEJAS,Technology,Telecom Equipment & Infra
+EXICOM,Technology,Electronic Components
+SYRMA,Technology,Electronic Components
+KAYNES,Technology,Electronic Components
+DIXON,Technology,Electronic Components
+AMBER,Technology,Electronic Components
+AVALON,Technology,Electronic Components
+CPPLUS,Technology,Electronic Components
+BHARTIARTL,Technology,Telecom Services
+TATACOMM,Technology,Telecom Services
+SUNPHARMA,Healthcare,Drug Manufacturers - Specialty & Generic
+DRREDDY,Healthcare,Drug Manufacturers - Specialty & Generic
+CIPLA,Healthcare,Drug Manufacturers - Specialty & Generic
+DIVISLAB,Healthcare,Drug Manufacturers - Specialty & Generic
+AUROPHARMA,Healthcare,Drug Manufacturers - Specialty & Generic
+LUPIN,Healthcare,Drug Manufacturers - Specialty & Generic
+TORNTPHARM,Healthcare,Drug Manufacturers - Specialty & Generic
+ALKEM,Healthcare,Drug Manufacturers - Specialty & Generic
+IPCALAB,Healthcare,Drug Manufacturers - Specialty & Generic
+NATCOPHARM,Healthcare,Drug Manufacturers - Specialty & Generic
+GLAND,Healthcare,Drug Manufacturers - Specialty & Generic
+ZYDUSLIFE,Healthcare,Drug Manufacturers - Specialty & Generic
+GLENMARK,Healthcare,Drug Manufacturers - Specialty & Generic
+ABBOTINDIA,Healthcare,Drug Manufacturers - Specialty & Generic
+MARKSANS,Healthcare,Drug Manufacturers - Specialty & Generic
+SUVEN,Healthcare,Drug Manufacturers - Specialty & Generic
+SPARC,Healthcare,Drug Manufacturers - Specialty & Generic
+MOREPENLAB,Healthcare,Drug Manufacturers - Specialty & Generic
+LAURUSLABS,Healthcare,Drug Manufacturers - Specialty & Generic
+SHILPAMED,Healthcare,Medical Devices
+APOLLOHOSP,Healthcare,Healthcare Facilities
+MAXHEALTH,Healthcare,Healthcare Facilities
+FORTIS,Healthcare,Healthcare Facilities
+NARAYANHRU,Healthcare,Healthcare Facilities
+METROPOLIS,Healthcare,Diagnostics & Research
+LALPATHLAB,Healthcare,Diagnostics & Research
+MARUTI,Consumer Cyclical,Auto Manufacturers
+M&M,Consumer Cyclical,Auto Manufacturers
+TATAMOTORS,Consumer Cyclical,Auto Manufacturers
+BAJAJ-AUTO,Consumer Cyclical,Auto Manufacturers
+HEROMOTOCO,Consumer Cyclical,Auto Manufacturers
+EICHERMOT,Consumer Cyclical,Auto Manufacturers
+TVSMOTORS,Consumer Cyclical,Auto Manufacturers
+ASHOKLEY,Consumer Cyclical,Trucks & Commercial Vehicles
+MOTHERSON,Consumer Cyclical,Auto Parts
+BHARATFORG,Consumer Cyclical,Auto Parts
+BOSCHLTD,Consumer Cyclical,Auto Parts
+ENDURANCE,Consumer Cyclical,Auto Parts
+SUPRAJIT,Consumer Cyclical,Auto Parts
+MINDA,Consumer Cyclical,Auto Parts
+SANSERA,Consumer Cyclical,Auto Parts
+GNA,Consumer Cyclical,Auto Parts
+SONACOMS,Consumer Cyclical,Auto Parts
+APOLLO,Consumer Cyclical,Auto Parts
+PARACABLES,Consumer Cyclical,Auto Parts
+HAVELLS,Consumer Cyclical,Electrical Appliances
+VOLTAS,Consumer Cyclical,Electrical Appliances
+BLUESTAR,Consumer Cyclical,Electrical Appliances
+CROMPTON,Consumer Cyclical,Electrical Appliances
+TITAN,Consumer Cyclical,Luxury Goods
+KALYANKJIL,Consumer Cyclical,Luxury Goods
+NYKAA,Consumer Cyclical,Specialty Retail
+HONASA,Consumer Defensive,Household & Personal Products
+HINDUNILVR,Consumer Defensive,Household & Personal Products
+ITC,Consumer Defensive,Tobacco
+NESTLEIND,Consumer Defensive,Packaged Foods
+BRITANNIA,Consumer Defensive,Packaged Foods
+DABUR,Consumer Defensive,Household & Personal Products
+MARICO,Consumer Defensive,Household & Personal Products
+GODREJCP,Consumer Defensive,Household & Personal Products
+COLPAL,Consumer Defensive,Household & Personal Products
+EMAMILTD,Consumer Defensive,Household & Personal Products
+TATACONSUM,Consumer Defensive,Packaged Foods
+VARUNBEV,Consumer Defensive,Beverages - Non-Alcoholic
+ADFFOODS,Consumer Defensive,Packaged Foods
+CGPOWER,Industrials,Electrical Equipment & Parts
+ABB,Industrials,Electrical Equipment & Parts
+SIEMENS,Industrials,Electrical Equipment & Parts
+BHEL,Industrials,Electrical Equipment & Parts
+THERMAX,Industrials,Electrical Equipment & Parts
+SCHNEIDER,Industrials,Electrical Equipment & Parts
+CUMMINSIND,Industrials,Industrial Machinery & Supplies
+GRINDWELL,Industrials,Industrial Machinery & Supplies
+ELGIEQUIP,Industrials,Industrial Machinery & Supplies
+TIMKEN,Industrials,Industrial Machinery & Supplies
+KIRLOSENG,Industrials,Industrial Machinery & Supplies
+WABAG,Industrials,Pollution & Treatment Controls
+LLOYDSENGG,Industrials,Industrial Machinery & Supplies
+ACUTAAS,Industrials,Industrial Machinery & Supplies
+GREAVESCOT,Industrials,Industrial Machinery & Supplies
+INDOBORAX,Industrials,Industrial Machinery & Supplies
+KIRLPNU,Industrials,Industrial Machinery & Supplies
+SANGHVIMOV,Industrials,Rental & Leasing Services
+LT,Industrials,Engineering & Construction
+LTTS,Industrials,Engineering & Construction
+NCC,Industrials,Engineering & Construction
+KEC,Industrials,Engineering & Construction
+HAL,Industrials,Aerospace & Defense
+BEL,Industrials,Aerospace & Defense
+BEML,Industrials,Aerospace & Defense
+MAZDOCK,Industrials,Aerospace & Defense
+COCHINSHIP,Industrials,Aerospace & Defense
+PARAS,Industrials,Aerospace & Defense
+DATAPATTNS,Industrials,Aerospace & Defense
+MIDHANI,Industrials,Aerospace & Defense
+ASTRAMICRO,Industrials,Aerospace & Defense
+AEROENTER,Industrials,Aerospace & Defense
+AERONAUTICS,Industrials,Aerospace & Defense
+AEGISLOG,Industrials,Integrated Freight & Logistics
+CONCOR,Industrials,Integrated Freight & Logistics
+BLUEDART,Industrials,Integrated Freight & Logistics
+DELHIVERY,Industrials,Integrated Freight & Logistics
+JSWINFRA,Industrials,Infrastructure Operations
+ADANIPORTS,Industrials,Marine Shipping
+GMRAIRPORT,Industrials,Airports & Air Services
+ADANIENT,Industrials,Conglomerates
+QUESS,Industrials,Staffing & Employment Services
+JINDALSAW,Materials,Steel
+TATASTEEL,Materials,Steel
+JSWSTEEL,Materials,Steel
+SAIL,Materials,Steel
+APLAPOLLO,Materials,Steel
+JTLIND,Materials,Steel
+RRKABEL,Materials,Electrical Components & Equipment
+HINDALCO,Materials,Aluminum
+NALCO,Materials,Aluminum
+VEDL,Materials,Other Industrial Metals & Mining
+COALINDIA,Materials,Coal
+NMDC,Materials,Other Industrial Metals & Mining
+PIDILITIND,Materials,Specialty Chemicals
+SRF,Materials,Specialty Chemicals
+AARTI,Materials,Specialty Chemicals
+DEEPAKNITR,Materials,Specialty Chemicals
+NAVINFLUOR,Materials,Specialty Chemicals
+TATACHEM,Materials,Chemicals
+NACLIND,Materials,Specialty Chemicals
+ULTRACEMCO,Materials,Building Materials
+SHREECEM,Materials,Building Materials
+AMBUJACEM,Materials,Building Materials
+ACC,Materials,Building Materials
+JKCEMENT,Materials,Building Materials
+RAMCOCEM,Materials,Building Materials
+RELIANCE,Energy,Oil & Gas Refining & Marketing
+ONGC,Energy,Oil & Gas Exploration & Production
+IOC,Energy,Oil & Gas Refining & Marketing
+BPCL,Energy,Oil & Gas Refining & Marketing
+HPCL,Energy,Oil & Gas Refining & Marketing
+GAIL,Energy,Oil & Gas Midstream
+PETRONET,Energy,Oil & Gas Midstream
+MGL,Energy,Utilities - Regulated Gas
+IGL,Energy,Utilities - Regulated Gas
+ATGL,Energy,Utilities - Regulated Gas
+GUJGASLTD,Energy,Utilities - Regulated Gas
+NTPC,Energy,Utilities - Diversified
+POWERGRID,Energy,Utilities - Regulated Electric
+ADANIPOWER,Energy,Utilities - Diversified
+TATAPOWER,Energy,Utilities - Diversified
+TORNTPOWER,Energy,Utilities - Diversified
+JSWENERGY,Energy,Utilities - Diversified
+ADANIENSOL,Energy,Utilities - Independent Power Producers
+SJVN,Energy,Utilities - Regulated Electric
+NHPC,Energy,Utilities - Regulated Electric
+IREDA,Energy,Utilities - Independent Power Producers
+ADANIGREEN,Energy,Utilities - Independent Power Producers
+ACMESOLAR,Energy,Utilities - Independent Power Producers
+SWSOLAR,Energy,Utilities - Independent Power Producers
+INOXGREEN,Energy,Utilities - Independent Power Producers
+OLECTRA,Energy,Utilities - Independent Power Producers
+ATHERENERG,Energy,Utilities - Independent Power Producers
+DLF,Real Estate,Real Estate - Development
+GODREJPROP,Real Estate,Real Estate - Development
+OBEROIRLTY,Real Estate,Real Estate - Development
+PRESTIGE,Real Estate,Real Estate - Development
+BRIGADE,Real Estate,Real Estate - Development
+SOBHA,Real Estate,Real Estate - Development
+MACROTECH,Real Estate,Real Estate - Development
+LODHA,Real Estate,Real Estate - Development
+BLISSGVS,Healthcare,Drug Manufacturers - Specialty & Generic
+DIVGIITTS,Industrials,Aerospace & Defense
+PREMEXPLN,Energy,Oil & Gas Exploration & Production
+THANGAMAYL,Consumer Cyclical,Luxury Goods
+CEMPRO,Industrials,Engineering & Construction
+SPAL,Consumer Cyclical,Auto Parts
+KERNEX,Technology,Information Technology Services
+JAYBARMARU,Consumer Cyclical,Auto Parts
+AETHER,Materials,Specialty Chemicals
+IOLCP,Materials,Specialty Chemicals
+ARVIND,Consumer Cyclical,Apparel Manufacturing
+QUADFUTURE,Industrials,Engineering & Construction
+BLUSPRING,Industrials,Engineering & Construction
+SBC,Materials,Building Materials
+ORIENTHOT,Consumer Cyclical,Hotels & Motels
+HSCL,Industrials,Engineering & Construction
+RML,Consumer Cyclical,Auto Parts
+SBCL,Financial Services,Capital Markets
+VIPULLTD,Real Estate,Real Estate - Development
+PANAMAPET,Materials,Specialty Chemicals
+SENORES,Energy,Oil & Gas Exploration & Production
+NELCO,Technology,Electronic Components
+VENUSPIPES,Materials,Steel
+SHREEJISPG,Materials,Steel
+INDOTECH,Industrials,Industrial Machinery & Supplies
+WELSPUNLIV,Consumer Cyclical,Home Furnishings
+JNKINDIA,Industrials,Engineering & Construction
+RAYMONDREL,Consumer Cyclical,Apparel Manufacturing
+CONFIPET,Energy,Oil & Gas Exploration & Production
+INOXINDIA,Industrials,Industrial Machinery & Supplies
+GANDHAR,Energy,Oil & Gas Refining & Marketing
+KPRMILL,Consumer Cyclical,Apparel Manufacturing
+PGIL,Consumer Cyclical,Apparel Manufacturing
+EBGNG,Energy,Oil & Gas Exploration & Production
+ICIL,Industrials,Engineering & Construction
+TIMEX,Consumer Cyclical,Luxury Goods
+INDOTECH,Industrials,Industrial Machinery & Supplies
+SANSERA,Consumer Cyclical,Auto Parts

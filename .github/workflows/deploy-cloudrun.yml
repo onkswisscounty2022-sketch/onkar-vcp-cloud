@@ -1,0 +1,34 @@
+name: Deploy VCP to Cloud Run
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  id-token: write
+
+env:
+  PROJECT_ID: project-a8446c31-7279-4456-bbf
+  REGION: asia-south1
+  WIF_PROVIDER: projects/39323117264/locations/global/workloadIdentityPools/github-actions-pool/providers/github-actions
+  DEPLOYER_SA: github-actions-deployer@project-a8446c31-7279-4456-bbf.iam.gserviceaccount.com
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ env.WIF_PROVIDER }}
+          service_account: ${{ env.DEPLOYER_SA }}
+      - name: Set up gcloud
+        uses: google-github-actions/setup-gcloud@v2
+      - name: Deploy infrastructure and job
+        env:
+          GCP_PROJECT_ID: ${{ env.PROJECT_ID }}
+          REGION: ${{ env.REGION }}
+        run: bash deploy/deploy.sh

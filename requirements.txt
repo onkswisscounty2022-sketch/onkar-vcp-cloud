@@ -1,0 +1,23 @@
+# ONKAR VCP Momentum System - Python dependencies
+
+# Data handling & numerics
+pandas>=2.1
+numpy>=1.26
+
+# Config
+PyYAML>=6.0
+
+# HTTP / downloads (bhavcopy)
+requests>=2.31
+urllib3>=2.0
+
+# Google Cloud
+google-cloud-bigquery>=3.17
+google-cloud-secret-manager>=2.18
+google-cloud-logging>=3.9
+db-dtypes>=1.2
+pandas-gbq>=0.23
+pyarrow>=14.0
+
+# Testing
+pytest>=8.0

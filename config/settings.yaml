@@ -1,0 +1,152 @@
+# ONKAR VCP Momentum System - central configuration
+# All tunable values live here. No thresholds hardcoded in logic.
+
+project:
+  gcp_project_id: "project-a8446c31-7279-4456-bbf"
+  bq_dataset: "onkar_vcp"
+  bq_location: "asia-south1"              # Mumbai region
+  timezone: "Asia/Kolkata"
+
+run:
+  run_hour_ist: 20        # 20:00 IST daily
+  run_minute_ist: 0
+  skip_on_holidays: true
+  skip_on_weekends: true
+
+data:
+  exchanges: ["NSE", "BSE"]
+  prefer_exchange: "NSE"      # on duplicate symbol, keep NSE
+  backfill_months: 6
+  download_retries: 4
+  download_backoff_seconds: 5
+  # Equity series to keep from NSE bhavcopy (excludes ETFs/indices)
+  nse_allowed_series: ["EQ", "BE"]
+  cache_dir: "data_cache"
+  history_calendar_days: 420   # window of price history loaded for indicators
+
+bhavcopy:
+  # Official NSE UDiFF EOD bhavcopy (format effective since Jul-2024).
+  # {yyyymmdd} is replaced with the trade date, e.g. 20260630.
+  nse_url_template: "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_{yyyymmdd}_F_0000.csv.zip"
+  # Official BSE UDiFF EOD bhavcopy.
+  bse_url_template: "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_{yyyymmdd}_F_0000.CSV"
+  request_headers:
+    User-Agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
+    Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+    Accept-Language: "en-US,en;q=0.9"
+  # Canonical column mapping for the NSE UDiFF CSV.
+  nse_columns:
+    symbol: "TckrSymb"
+    series: "SctySrs"
+    instrument_type: "FinInstrmTp"   # equities = 'STK'
+    date: "TradDt"
+    open: "OpnPric"
+    high: "HghPric"
+    low: "LwPric"
+    close: "ClsPric"
+    volume: "TtlTradgVol"
+  nse_equity_instrument: "STK"
+  # Canonical column mapping for the BSE UDiFF CSV (same UDiFF schema).
+  bse_columns:
+    symbol: "TckrSymb"
+    series: "SctySrs"
+    instrument_type: "FinInstrmTp"
+    date: "TradDt"
+    open: "OpnPric"
+    high: "HghPric"
+    low: "LwPric"
+    close: "ClsPric"
+    volume: "TtlTradgVol"
+  bse_equity_instrument: "STK"
+
+universe_filter:               # Stage 1
+  min_history_days: 200
+  min_avg_volume: 50000            # shares, 20-day average
+  min_avg_traded_value: 10000000   # INR (1 crore), 20-day average close*volume
+  exclude_keywords: ["ETF", "BEES", "INDEX", "GOLD", "LIQUID", "NIFTY", "SENSEX"]
+
+mapping:
+  # Optional CSV mapping symbol -> sector, industry. If a symbol is absent it is
+  # labeled "Unknown" and logged. Seed/replace this file during first-run tuning.
+  sector_map_file: "config/sector_map.csv"
+
+benchmarks:
+  relative_strength_index: "NIFTY500"   # RS benchmark
+  regime_index: "NIFTY50"               # market regime benchmark
+
+indicators:
+  ema_spans: [10, 20, 50, 200]
+  roc_windows: [30, 60]
+  atr_window: 14
+  high_52w_days: 252
+  rs_window: 55            # lookback for relative strength
+  ema_rising_lookback: 20  # window to judge whether an EMA is rising
+
+scoring:                     # Stage 2 weights (sum = 100)
+  weights:
+    stage2_trend: 30
+    relative_strength: 25
+    momentum: 15
+    near_52w_high: 15
+    liquidity: 10
+    volume: 5
+
+watchlist:                   # Stage 3
+  top_n: 100
+
+aggregation:                 # Stages 5-6 "power" formula
+  # power = avg_score * (stock_count ** power_count_exponent) * power_scale
+  power_count_exponent: 0.5
+  power_scale: 1.0
+
+market_regime:               # Stage 7 thresholds
+  breadth_bull: 0.60         # >=60% of universe above EMA200
+  breadth_recovery: 0.40
+  breadth_correction: 0.25
+  breadth_smoothing_days: 3  # days to smooth breadth — prevents single-day regime flips
+
+momentum_intel:              # Stage 9 lookbacks (trading days)
+  emerging_lookback: 10
+  persistent_top_n: 10
+  persistent_min_days: 15
+  rotation_lookback: 30
+  weakening_lookback: 10
+
+vcp:                         # Stage 10 detection bands
+  base_window_days: 130
+  min_contractions: 2
+  max_contractions: 4
+  # each contraction depth (fraction) should fall roughly within these bands,
+  # and must be strictly shallower than the previous one
+  depth_bands: [[0.10, 0.25], [0.05, 0.15], [0.02, 0.08]]
+  swing_prominence_pct: 0.03        # min move to count as a swing
+  volume_dry_threshold: 0.70        # final contraction avg vol < 70% of base avg (relaxed from 60%)
+  ema_proximity_pct: 0.08           # price within 8% of 10-20 EMA (relaxed from 5%)
+  tight_close_days: 3
+  tight_close_range_pct: 0.05       # 3-day close range within 5% (relaxed from 3%)
+  breakout_volume_multiple: 1.5
+
+entry:                       # Stage 11 gates
+  top_score_min: 80          # "top score" threshold
+  top_sector_rank_max: 6     # relaxed from 5 — only 9 real sectors so top 5 was too tight
+  top_industry_rank_max: 10
+  rs_rising_lookback: 10
+  near_pivot_pct: 0.02       # within 2% of pivot counts as "at pivot"
+  allowed_regimes: ["Bull", "Recovery"]
+
+risk:                        # Stage 12
+  total_capital: 2000000     # INR (20 lakh) - change to your capital
+  risk_per_trade_pct: 1.0    # % of capital risked per trade
+  atr_stop_multiple: 2.0
+
+delivery:                    # Stage 14
+  tradingview_exchange_prefix: true    # emit NSE:/BSE: prefixes
+  disclaimer: "For research/education only. Not investment advice. Verify before trading."
+  gmail_sender: "ghadgeonkartlf@gmail.com"
+  gmail_recipient: "ghadgeonkartlf@gmail.com"
+  # secret names in Secret Manager (values NOT stored here)
+  gmail_app_password_secret: "gmail-app-password"
+  discord_webhook_secret: "discord-webhook-url"
+
+logging:
+  level: "INFO"
